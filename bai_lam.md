@@ -12,7 +12,7 @@ Công cụ AI đã dùng: Codex. Nhật ký dưới đây mô tả công việc 
 |---|---|---|---|---|
 | 1 | Push bản gốc trước với tên first commit | Khởi tạo Git riêng, kiểm tra tệp và push mã gốc | Giữ bản gốc nguyên trạng để có mốc so sánh | Agent so khớp HEAD và origin/main: faeeb65; không có khóa thật trong commit |
 | 2 | Triển khai theo đề, sửa B1–B3 có kiểm chứng | Viết TicketRegressionTest trước rồi sửa tối thiểu TicketService | Giữ ba sửa đổi đúng luồng trạng thái và thứ tự đề bài | Agent chạy test trên bản gốc: 3/3 thất bại; chạy lại toàn bộ sau sửa |
-| 3 |  |  |  |  |
+| 3 | Tiếp tục Mục 4.2 theo đặc tả | Thêm assign, sla-breaches, stats và TicketFeaturesTest | Giữ SLA theo giờ tròn, so sánh >, trễ giảm rồi id tăng; bổ sung kiểm tra bộ lọc sai | Agent chạy gradlew test: toàn bộ 10 test đạt; có biên SLA, dữ liệu rỗng, rollback |
 | 4 |  |  |  |  |
 | 5 |  |  |  |  |
 
