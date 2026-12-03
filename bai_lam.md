@@ -1,8 +1,8 @@
 # Bài làm Applied AI
 
 Họ tên: Nguyễn Đình Sơn (theo tên repository; người nộp cần xác nhận)
-Mã sinh viên:
-Lớp:
+Mã sinh viên: Chưa được cung cấp; người nộp cần điền trước khi chốt bài.
+Lớp: Chưa được cung cấp; người nộp cần điền đúng tên lớp đã đăng ký.
 Repository: https://github.com/Mountain26/CNTT2_AI_DanhGiaNangLuc_NguyenDinhSon
 Công cụ AI đã dùng: Codex. Nhật ký dưới đây mô tả công việc thực tế của agent; không khẳng định người nộp đã tự chạy các lệnh.
 
@@ -17,13 +17,14 @@ Công cụ AI đã dùng: Codex. Nhật ký dưới đây mô tả công việc 
 | 5 | Kiểm chứng và làm sạch kết quả AI theo đề | Viết bộ đọc JSON bọc markdown/chữ thừa, chuẩn hóa enum, lọc id, cắt nháp và retry | Giữ tiêu đề từ DB, bỏ id giả/trùng/sai kiểu; chỉ gọi lại khi đầu ra hỏng | Test kiểm tra thứ tự 3 bài, null/needsReview, nháp 1000 ký tự, retry đúng 2 lần, 502 và validation không gọi LLM |
 | 6 | Hoàn thiện xử lý lỗi và quá thời gian | Bản AI đầu tiên dùng timeout request với HttpClient.send | Sửa sau khi phát hiện chờ body sau header vẫn vượt timeout; dùng sendAsync + get có hạn và cancel | timeoutAlsoCoversResponseBodyAfterHeaders thất bại trước sửa, đạt sau sửa; test thêm HTTP 400/401/429/500, mất kết nối và thiếu key |
 | 7 | Build và kiểm tra trước khi nộp | Agent chạy toàn bộ test và bootJar | Giữ nguyên TuKiemTraTest, không thêm thư viện, không dùng khóa thật trong test | gradlew test bootJar: BUILD SUCCESSFUL; 23 test, 0 lỗi/thất bại; tạo build/libs/helpdesk.jar |
+| 8 | Rà soát toàn bộ theo yêu cầu đề | Bổ sung kiểm tra category sai, độ dài email theo schema và quyền thực thi gradlew | Giữ lỗi đầu vào là 400; giúp chạy wrapper trên macOS/Linux | Toàn bộ 23 test và bootJar đạt sau sửa; JAR chạy thật trả 200 stats/SLA, 503 AI khi thiếu key; rà lịch sử Git không thấy mẫu khóa thật |
 
 ## 2. Lỗi đã sửa (Mục 4.1)
 
 | Lỗi | Nguyên nhân (tệp, dòng) | Cách sửa | Test chứng minh |
 |---|---|---|---|
-| B1 | TicketService.java:43 bản gốc dùng ascending cho createdAt và id | Đổi cả hai thành descending | newestFirstIncludingIdTie: cùng createdAt phải lấy id lớn trước |
-| B2 | TicketService.java:23 bản gốc cho OPEN chuyển CLOSED | OPEN chỉ chuyển IN_PROGRESS | cannotCloseOpenTicket: lỗi INVALID_TRANSITION |
+| B1 | TicketService.java:38 bản gốc dùng ascending cho createdAt và id | Đổi cả hai thành descending | newestFirstIncludingIdTie: cùng createdAt phải lấy id lớn trước |
+| B2 | TicketService.java:22 bản gốc cho OPEN chuyển CLOSED | OPEN chỉ chuyển IN_PROGRESS | cannotCloseOpenTicket: lỗi INVALID_TRANSITION |
 | B3 | TicketService.java:65 bản gốc chỉ ghi thời điểm khi CLOSED | Ghi khi RESOLVED; mở lại xóa thời điểm | resolveSetsTimestampReopenClearsIt |
 
 ## 3. Tính năng AI POST /api/ai/triage (Mục 4.3)
@@ -87,3 +88,5 @@ java -jar build/libs/helpdesk.jar
 Test đã chạy thành công: TicketRegressionTest (3), TicketFeaturesTest (5), AiTriageTest (13), TuKiemTraTest gốc (2). Tổng 23 test; dùng dữ liệu data.sql, các test thay đổi ticket được rollback. AI giả chạy trên cổng localhost ngẫu nhiên. Không sửa TuKiemTraTest, schema hoặc dữ liệu mẫu.
 
 Các commit theo yêu cầu: first commit (bản gốc), second commit (B1–B3), third commit (Mục 4.2); các phần tiếp theo dùng fourth commit, fifth commit nếu cần. Thời hạn chốt bài và repository đã đăng ký trên hệ thống Khảo thí do người nộp kiểm tra; agent không có quyền truy cập hệ thống đó.
+
+Kiểm tra cuối ngày 03/12/2026: repository GitHub truy cập không đăng nhập trả HTTP 200. Kiểm tra các revision trong lịch sử bằng git grep theo mẫu khóa Gemini/Groq/OpenAI và private key không có kết quả; đây là kiểm tra theo mẫu, không phải chứng minh tuyệt đối không có bí mật. `.env`, `.gradle`, `.idea`, build được bỏ qua; `.env.example` chỉ có placeholder. Quyền Git của gradlew là 100755. Người nộp cần xác nhận tên lớp/repository đúng đăng ký, điền mã sinh viên và tự kiểm tra thời điểm push so với hạn 150 phút.

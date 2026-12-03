@@ -6,7 +6,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record CreateTicketRequest(
-        @NotBlank(message = "customerEmail là bắt buộc") @Email(message = "Email không hợp lệ") String customerEmail,
+        @NotBlank(message = "customerEmail là bắt buộc") @Email(message = "Email không hợp lệ")
+        @Size(max = 150, message = "customerEmail tối đa 150 ký tự") String customerEmail,
         @NotBlank(message = "subject là bắt buộc") @Size(max = 200, message = "subject tối đa 200 ký tự") String subject,
         @NotBlank(message = "body là bắt buộc") @Size(max = 4000, message = "body tối đa 4000 ký tự") String body,
         @Pattern(regexp = "^(LOW|MEDIUM|HIGH|URGENT)$", message = "priority chỉ nhận LOW, MEDIUM, HIGH, URGENT") String priority) {

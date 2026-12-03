@@ -101,6 +101,12 @@ class TicketFeaturesTest {
         mvc.perform(get("/api/tickets").param("priority", "BOGUS")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/tickets").param("page", "-1")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/tickets").param("size", "abc")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/articles").param("category", "BOGUS"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("BAD_REQUEST"));
+        mvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"customerEmail\":\"" + "a".repeat(140)
+                                + "@example.com\",\"subject\":\"Test\",\"body\":\"Body\"}"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("VALIDATION_FAILED"));
         mvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content("{"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("BAD_REQUEST"));
     }
